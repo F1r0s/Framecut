@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { useI18n } from './LanguageProvider';
 
@@ -20,16 +20,24 @@ export function readStoredConsent(): ConsentValue | null {
   return null;
 }
 
+export function subscribeToConsentChanges(onChange: () => void) {
+  window.addEventListener(CONSENT_EVENT_NAME, onChange);
+  window.addEventListener('storage', onChange);
+  return () => {
+    window.removeEventListener(CONSENT_EVENT_NAME, onChange);
+    window.removeEventListener('storage', onChange);
+  };
+}
+
 export default function CookieConsent() {
   const { t } = useI18n();
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const existing = readStoredConsent();
-    if (!existing) {
-      setVisible(true);
-    }
-  }, []);
+  const consent = useSyncExternalStore(
+    subscribeToConsentChanges,
+    readStoredConsent,
+    () => null
+  );
+  const [dismissed, setDismissed] = useState(false);
+  const visible = consent === null && !dismissed;
 
   const persistChoice = (choice: ConsentValue) => {
     try {
@@ -41,7 +49,7 @@ export default function CookieConsent() {
     window.dispatchEvent(
       new CustomEvent<ConsentValue>(CONSENT_EVENT_NAME, { detail: choice })
     );
-    setVisible(false);
+    setDismissed(true);
   };
 
   if (!visible) return null;

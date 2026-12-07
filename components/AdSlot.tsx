@@ -1,10 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import {
-  CONSENT_EVENT_NAME,
   readStoredConsent,
-  type ConsentValue,
+  subscribeToConsentChanges,
 } from './CookieConsent';
 import { useI18n } from './LanguageProvider';
 
@@ -23,23 +22,15 @@ declare global {
 
 export default function AdSlot({ slot, className = '' }: AdSlotProps) {
   const { t } = useI18n();
-  const [consented, setConsented] = useState(false);
+  const consent = useSyncExternalStore(
+    subscribeToConsentChanges,
+    readStoredConsent,
+    () => null
+  );
+  const consented = consent === 'accepted';
   const pushedRef = useRef(false);
 
   const cleanSlot = slot?.trim() ?? '';
-
-  useEffect(() => {
-    if (!CLIENT_ID || !cleanSlot) return;
-
-    setConsented(readStoredConsent() === 'accepted');
-
-    const handler = (event: Event) => {
-      const custom = event as CustomEvent<ConsentValue>;
-      setConsented(custom.detail === 'accepted');
-    };
-    window.addEventListener(CONSENT_EVENT_NAME, handler);
-    return () => window.removeEventListener(CONSENT_EVENT_NAME, handler);
-  }, [cleanSlot]);
 
   useEffect(() => {
     if (!CLIENT_ID || !cleanSlot || !consented || pushedRef.current) return;

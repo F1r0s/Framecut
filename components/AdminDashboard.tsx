@@ -63,7 +63,6 @@ export default function AdminDashboard({
 
   const [config, setConfig] = useState<I18nSiteConfig | null>(null);
   const [storageMode, setStorageMode] = useState<I18nStorageMode>('memory');
-  const [loadingConfig, setLoadingConfig] = useState(false);
   const [saving, setSaving] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -74,8 +73,6 @@ export default function AdminDashboard({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const loadConfig = useCallback(async () => {
-    setLoadingConfig(true);
-    setErrorMessage(null);
     try {
       const res = await fetch('/api/admin/i18n', { cache: 'no-store' });
       if (res.status === 401) {
@@ -89,14 +86,13 @@ export default function AdminDashboard({
         config: I18nSiteConfig;
         storageMode: I18nStorageMode;
       };
+      setErrorMessage(null);
       setConfig(data.config);
       setStorageMode(data.storageMode);
     } catch (err) {
       setErrorMessage(
         err instanceof Error ? err.message : 'Unable to load configuration.'
       );
-    } finally {
-      setLoadingConfig(false);
     }
   }, []);
 
@@ -410,7 +406,7 @@ export default function AdminDashboard({
               </button>
             </form>
           </section>
-        ) : loadingConfig || !config ? (
+        ) : !config ? (
           <div className="mt-8 border border-[#262626] p-6 font-mono text-xs uppercase tracking-wider text-[#a3a3a3]">
             Loading configuration…
           </div>
