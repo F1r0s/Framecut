@@ -1,10 +1,11 @@
 import { NextResponse } from 'next/server';
+import { getAdsenseAccountId } from '@/lib/site';
 
 export const runtime = 'nodejs';
 
 export function GET() {
-  const rawClientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID?.trim() ?? '';
-  const publisherId = rawClientId.replace(/^ca-/i, '');
+  const accountId = getAdsenseAccountId();
+  const publisherId = accountId ? accountId.replace(/^ca-/i, '') : '';
 
   const body = /^pub-\d{10,20}$/.test(publisherId)
     ? `google.com, ${publisherId}, DIRECT, f08c47fec0942fa0\n`

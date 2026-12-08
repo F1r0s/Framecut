@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import { DM_Sans, JetBrains_Mono, Outfit } from 'next/font/google';
-import AdSenseScript from '@/components/AdSenseScript';
 import CookieConsent from '@/components/CookieConsent';
 import { LanguageProvider } from '@/components/LanguageProvider';
 import { getServerI18n } from '@/lib/i18n/store';
@@ -98,6 +97,17 @@ export default async function RootLayout({
       lang={i18n.locale}
       className={`${outfit.variable} ${dmSans.variable} ${jetbrainsMono.variable} dark`}
     >
+      <head>
+        {adsenseAccountId && (
+          <script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(
+              adsenseAccountId
+            )}`}
+            crossOrigin="anonymous"
+          />
+        )}
+      </head>
       <body
         suppressHydrationWarning
         className="min-h-screen bg-[#0a0a0a] text-[#fafafa] antialiased overflow-x-hidden"
@@ -109,7 +119,6 @@ export default async function RootLayout({
           }}
         />
         <LanguageProvider initial={i18n}>
-          <AdSenseScript />
           {children}
           <CookieConsent />
         </LanguageProvider>
