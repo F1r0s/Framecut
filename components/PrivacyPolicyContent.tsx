@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import type { Locale } from '@/lib/i18n/types';
+import { CONTACT_EMAIL } from '@/lib/site';
 import EditorialPageShell from './EditorialPageShell';
 import { useI18n } from './LanguageProvider';
 
@@ -51,7 +52,7 @@ const POLICY_SECTIONS: Record<Locale, PolicySection[]> = {
     {
       heading: '6. Children’s Privacy and Contact',
       paragraphs: [
-        'Framecut is intended for a general audience and does not knowingly collect personal information from children under 13. Direct privacy inquiries to contact@framecut.app.',
+        `Framecut is intended for a general audience and does not knowingly collect personal information from children under 13. Direct privacy inquiries to ${CONTACT_EMAIL}.`,
       ],
     },
   ],
@@ -95,7 +96,7 @@ const POLICY_SECTIONS: Record<Locale, PolicySection[]> = {
     {
       heading: '6. Privacidad de Menores y Contacto',
       paragraphs: [
-        'Framecut está dirigido al público general y no recopila intencionadamente datos de menores de 13 años. Para consultas de privacidad escribe a contact@framecut.app.',
+        `Framecut está dirigido al público general y no recopila intencionadamente datos de menores de 13 años. Para consultas de privacidad escribe a ${CONTACT_EMAIL}.`,
       ],
     },
   ],
@@ -139,7 +140,7 @@ const POLICY_SECTIONS: Record<Locale, PolicySection[]> = {
     {
       heading: '6. Protection des Mineurs et Contact',
       paragraphs: [
-        'Framecut s’adresse au grand public et ne collecte pas sciemment de données auprès d’enfants de moins de 13 ans. Contact confidentialité : contact@framecut.app.',
+        `Framecut s’adresse au grand public et ne collecte pas sciemment de données auprès d’enfants de moins de 13 ans. Contact confidentialité : ${CONTACT_EMAIL}.`,
       ],
     },
   ],
@@ -183,7 +184,7 @@ const POLICY_SECTIONS: Record<Locale, PolicySection[]> = {
     {
       heading: '6. Privacidade de Menores e Contato',
       paragraphs: [
-        'O Framecut destina-se ao público geral e não coleta intencionalmente dados de menores de 13 anos. Para dúvidas de privacidade, escreva para contact@framecut.app.',
+        `O Framecut destina-se ao público geral e não coleta intencionalmente dados de menores de 13 anos. Para dúvidas de privacidade, escreva para ${CONTACT_EMAIL}.`,
       ],
     },
   ],
@@ -221,10 +222,10 @@ export default function PrivacyPolicyContent() {
 
       <div className="flex flex-wrap items-center gap-4 text-sm text-[#a3a3a3]">
         <a
-          href="mailto:contact@framecut.app"
+          href={`mailto:${CONTACT_EMAIL}`}
           className="text-[#fafafa] underline underline-offset-4"
         >
-          contact@framecut.app
+          {CONTACT_EMAIL}
         </a>
         <span aria-hidden="true">/</span>
         <Link

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import type { Locale } from '@/lib/i18n/types';
+import { CONTACT_EMAIL } from '@/lib/site';
 import EditorialPageShell from './EditorialPageShell';
 import { useI18n } from './LanguageProvider';
 
@@ -46,7 +47,7 @@ const TERMS_SECTIONS: Record<Locale, TermsSection[]> = {
     {
       heading: '6. Changes and Contact',
       paragraphs: [
-        'We may update these Terms of Service to reflect operational or legal updates. Questions regarding these terms may be sent to contact@framecut.app.',
+        `We may update these Terms of Service to reflect operational or legal updates. Questions regarding these terms may be sent to ${CONTACT_EMAIL}.`,
       ],
     },
   ],
@@ -85,7 +86,7 @@ const TERMS_SECTIONS: Record<Locale, TermsSection[]> = {
     {
       heading: '6. Modificaciones y Contacto',
       paragraphs: [
-        'Podemos actualizar estos Términos de Servicio periódicamente. Para consultas escribe a contact@framecut.app.',
+        `Podemos actualizar estos Términos de Servicio periódicamente. Para consultas escribe a ${CONTACT_EMAIL}.`,
       ],
     },
   ],
@@ -124,7 +125,7 @@ const TERMS_SECTIONS: Record<Locale, TermsSection[]> = {
     {
       heading: '6. Modifications et Contact',
       paragraphs: [
-        'Ces conditions peuvent être mises à jour pour refléter les évolutions du service. Contact : contact@framecut.app.',
+        `Ces conditions peuvent être mises à jour pour refléter les évolutions du service. Contact : ${CONTACT_EMAIL}.`,
       ],
     },
   ],
@@ -163,7 +164,7 @@ const TERMS_SECTIONS: Record<Locale, TermsSection[]> = {
     {
       heading: '6. Alterações e Contato',
       paragraphs: [
-        'Estes Termos de Uso podem ser atualizados periodicamente. Para dúvidas, entre em contato pelo e-mail contact@framecut.app.',
+        `Estes Termos de Uso podem ser atualizados periodicamente. Para dúvidas, entre em contato pelo e-mail ${CONTACT_EMAIL}.`,
       ],
     },
   ],

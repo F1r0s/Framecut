@@ -1,35 +1,21 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import Script from 'next/script';
 import {
-  CONSENT_EVENT_NAME,
   readStoredConsent,
-  type ConsentValue,
+  subscribeToConsentChanges,
 } from './CookieConsent';
 
 const CLIENT_ID = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID?.trim() ?? '';
 
 export default function AdSenseScript() {
-  const [allowed, setAllowed] = useState(false);
-
-  useEffect(() => {
-    if (!CLIENT_ID) return;
-
-    const evaluate = (val: ConsentValue | null) => {
-      setAllowed(val === 'accepted');
-    };
-
-    evaluate(readStoredConsent());
-
-    const handler = (event: Event) => {
-      const custom = event as CustomEvent<ConsentValue>;
-      evaluate(custom.detail);
-    };
-
-    window.addEventListener(CONSENT_EVENT_NAME, handler);
-    return () => window.removeEventListener(CONSENT_EVENT_NAME, handler);
-  }, []);
+  const consent = useSyncExternalStore(
+    subscribeToConsentChanges,
+    readStoredConsent,
+    () => null
+  );
+  const allowed = consent === 'accepted';
 
   if (!CLIENT_ID || !allowed) return null;
 

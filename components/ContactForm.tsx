@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Check, Mail, Send } from 'lucide-react';
+import { CONTACT_EMAIL } from '@/lib/site';
 import type { TranslationKey } from '@/lib/i18n/types';
 import { useI18n } from './LanguageProvider';
 
@@ -18,8 +19,6 @@ interface FormErrors {
   email?: string;
   message?: string;
 }
-
-const CONTACT_EMAIL = 'contact@framecut.app';
 
 export default function ContactForm() {
   const { t } = useI18n();

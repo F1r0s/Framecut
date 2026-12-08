@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { Clock, Mail, Shield } from 'lucide-react';
+import { CONTACT_EMAIL } from '@/lib/site';
 import ContactForm from './ContactForm';
 import EditorialPageShell from './EditorialPageShell';
 import { useI18n } from './LanguageProvider';
@@ -23,10 +24,10 @@ export default function ContactContent() {
             <span>{t('contact.directEmail')}</span>
           </div>
           <a
-            href="mailto:contact@framecut.app"
+            href={`mailto:${CONTACT_EMAIL}`}
             className="block text-sm font-medium text-[#fafafa] underline underline-offset-4"
           >
-            contact@framecut.app
+            {CONTACT_EMAIL}
           </a>
         </div>
 

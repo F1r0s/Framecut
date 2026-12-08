@@ -6,6 +6,7 @@ import CookieConsent from '@/components/CookieConsent';
 import { LanguageProvider } from '@/components/LanguageProvider';
 import { getServerI18n } from '@/lib/i18n/store';
 import { LOCALE_COOKIE_NAME } from '@/lib/i18n/types';
+import { getAdsenseAccountId } from '@/lib/site';
 import './globals.css';
 
 const outfit = Outfit({
@@ -30,6 +31,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const siteUrl = (process.env.APP_URL || 'https://framecut.app').replace(/\/$/, '');
+const adsenseAccountId = getAdsenseAccountId();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -57,6 +59,13 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  ...(adsenseAccountId
+    ? {
+        other: {
+          'google-adsense-account': adsenseAccountId,
+        },
+      }
+    : {}),
 };
 
 export default async function RootLayout({
