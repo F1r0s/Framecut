@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -72,35 +72,44 @@ export default function AdminDashboard({
   const [searchQuery, setSearchQuery] = useState('');
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  const loadConfig = useCallback(async () => {
-    try {
-      const res = await fetch('/api/admin/i18n', { cache: 'no-store' });
-      if (res.status === 401) {
-        setAuthenticated(false);
-        return;
-      }
-      if (!res.ok) {
-        throw new Error('Unable to load language configuration.');
-      }
-      const data = (await res.json()) as {
-        config: I18nSiteConfig;
-        storageMode: I18nStorageMode;
-      };
-      setErrorMessage(null);
-      setConfig(data.config);
-      setStorageMode(data.storageMode);
-    } catch (err) {
-      setErrorMessage(
-        err instanceof Error ? err.message : 'Unable to load configuration.'
-      );
-    }
-  }, []);
-
   useEffect(() => {
-    if (authenticated) {
-      void loadConfig();
-    }
-  }, [authenticated, loadConfig]);
+    if (!authenticated) return;
+
+    let cancelled = false;
+
+    const fetchConfig = async () => {
+      try {
+        const res = await fetch('/api/admin/i18n', { cache: 'no-store' });
+        if (cancelled) return;
+        if (res.status === 401) {
+          setAuthenticated(false);
+          return;
+        }
+        if (!res.ok) {
+          throw new Error('Unable to load language configuration.');
+        }
+        const data = (await res.json()) as {
+          config: I18nSiteConfig;
+          storageMode: I18nStorageMode;
+        };
+        if (cancelled) return;
+        setErrorMessage(null);
+        setConfig(data.config);
+        setStorageMode(data.storageMode);
+      } catch (err) {
+        if (cancelled) return;
+        setErrorMessage(
+          err instanceof Error ? err.message : 'Unable to load configuration.'
+        );
+      }
+    };
+
+    void fetchConfig();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [authenticated]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
